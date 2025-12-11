@@ -1,0 +1,66 @@
+# Binaries
+*.exe
+*.dll
+*.so
+*.dylib
+neochat.exe
+
+# Test binary
+*.test
+
+# Output of the go coverage tool
+*.out
+
+# Dependency directories
+node_modules/
+server/node_modules/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Environment variables
+.env
+.env.local
+
+# Database
+*.db
+*.sqlite
+server/prisma/dev.db
+
+# Temporary files
+*.tmp
+*.temp
+
+# Build artifacts
+dist/
+build/
+
+# C++ compiled files (keep source, ignore compiled)
+image_recognition/recognize.exe
+
+# Keep requirements and source files
+!image_recognition/requirements.txt
+!image_recognition/recognize.cpp
+!image_recognition/recognize.py
+

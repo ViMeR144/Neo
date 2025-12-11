@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="config.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@19.5.7/build/css/intlTelInput.css">
+    <meta name="google-signin-client_id" content="205881909894-c654f0foq9u2aqrisbn5ce3g8fcqgmis.apps.googleusercontent.com">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body class="page-center">
+<div class="toast-container" id="toastContainer"></div>
+<div class="auth-hero">
+  <h1>Создать аккаунт</h1>
+  <p>Зарегистрируйтесь, чтобы начать пользоваться чатом</p>
+  <div class="auth-hero-glow" aria-hidden="true"></div>
+</div>
+<header class="site-header">
+  <nav>
+    <a href="glavnaya">Главная</a>
+    <a href="registr.html">Регистрация/Вход</a>
+  </nav>
+</header>
+<!-- From Uiverse.io by micaelgomestavares --> 
+<form id="loginForm" class="form">
+    <div class="flex-column">
+      <label>Email </label></div>
+      <div class="inputForm email-suggest">
+        <svg height="20" viewBox="0 0 32 32" width="20" xmlns="http://www.w3.org/2000/svg"><g id="Layer_3" data-name="Layer 3"><path d="m30.853 13.87a15 15 0 0 0 -29.729 4.082 15.1 15.1 0 0 0 12.876 12.918 15.6 15.6 0 0 0 2.016.13 14.85 14.85 0 0 0 7.715-2.145 1 1 0 1 0 -1.031-1.711 13.007 13.007 0 1 1 5.458-6.529 2.149 2.149 0 0 1 -4.158-.759v-10.856a1 1 0 0 0 -2 0v1.726a8 8 0 1 0 .2 10.325 4.135 4.135 0 0 0 7.83.274 15.2 15.2 0 0 0 .823-7.455zm-14.853 8.13a6 6 0 1 1 6-6 6.006 6.006 0 0 1 -6 6z"></path></g></svg>
+      <input id="loginEmail" type="email" class="input" placeholder="Enter your Email" required>
+        <div class="suggest-menu hidden" id="loginEmailSuggest"></div>
+      </div>
+    
+    <div class="flex-column">
+      <label>Password </label></div>
+      <div class="inputForm">
+        <svg height="20" viewBox="-64 0 512 512" width="20" xmlns="http://www.w3.org/2000/svg"><path d="m336 512h-288c-26.453125 0-48-21.523438-48-48v-224c0-26.476562 21.546875-48 48-48h288c26.453125 0 48 21.523438 48 48v224c0 26.476562-21.546875 48-48 48zm-288-288c-8.8125 0-16 7.167969-16 16v224c0 8.832031 7.1875 16 16 16h288c8.8125 0 16-7.167969 16-16v-224c0-8.832031-7.1875-16-16-16zm0 0"></path><path d="m304 224c-8.832031 0-16-7.167969-16-16v-80c0-52.929688-43.070312-96-96-96s-96 43.070312-96 96v80c0 8.832031-7.167969 16-16 16s-16-7.167969-16-16v-80c0-70.59375 57.40625-128 128-128s128 57.40625 128 128v80c0 8.832031-7.167969 16-16 16zm0 0"></path></svg>        
+        <input id="loginPassword" type="password" class="input" placeholder="Enter your Password" required minlength="6">
+        <svg class="toggle-visibility" viewBox="0 0 576 512" height="1em" xmlns="http://www.w3.org/2000/svg" aria-label="Show password"><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM144 256a144 144 0 1 1 288 0 144 144 0 1 1 -288 0zm144-64c0 35.3-28.7 64-64 64c-7.1 0-13.9-1.2-20.3-3.3c-5.5-1.8-11.9 1.6-11.7 7.4c.3 6.9 1.3 13.8 3.2 20.7c13.7 51.2 66.4 81.6 117.6 67.9s81.6-66.4 67.9-117.6c-11.1-41.5-47.8-69.4-88.6-71.1c-5.8-.2-9.2 6.1-7.4 11.7c2.1 6.4 3.3 13.2 3.3 20.3z"></path></svg>
+      </div>
+    
+    <div class="flex-row">
+      <div>
+      <input type="checkbox">
+      <label>Запомнить меня </label>
+      </div>
+      <span class="span" id="linkForgot">Забыли пароль?</span>
+    </div>
+    <button type="button" class="button-submit" id="btnLogin">Войти</button>
+    <p class="p">Нет аккаунта? <span class="span" id="linkToRegister">Зарегистрироваться</span>
+    </p><p class="p line">С помощью</p>
+    <div class="flex-row">
+      <button type="button" class="btn google" id="btnGoogleLogin">
+        <svg version="1.1" width="20" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 512 512" style="enable-background:new 0 0 512 512;" xml:space="preserve">
+<path style="fill:#FBBB00;" d="M113.47,309.408L95.648,375.94l-65.139,1.378C11.042,341.211,0,299.9,0,256
+	c0-42.451,10.324-82.483,28.624-117.732h0.014l57.992,10.632l25.404,57.644c-5.317,15.501-8.215,32.141-8.215,49.456
+	C103.821,274.792,107.225,292.797,113.47,309.408z"></path>
+<path style="fill:#518EF8;" d="M507.527,208.176C510.467,223.662,512,239.655,512,256c0,18.328-1.927,36.206-5.598,53.451
+	c-12.462,58.683-45.025,109.925-90.134,146.187l-0.014-0.014l-73.044-3.727l-10.338-64.535
+	c29.932-17.554,53.324-45.025,65.646-77.911h-136.89V208.176h138.887L507.527,208.176L507.527,208.176z"></path>
+<path style="fill:#28B446;" d="M416.253,455.624l0.014,0.014C372.396,490.901,316.666,512,256,512
+	c-97.491,0-182.252-54.491-225.491-134.681l82.961-67.91c21.619,57.698,77.278,98.771,142.53,98.771
+	c28.047,0,54.323-7.582,76.87-20.818L416.253,455.624z"></path>
+<path style="fill:#F14336;" d="M419.404,58.936l-82.933,67.896c-23.335-14.586-50.919-23.012-80.471-23.012
+	c-66.729,0-123.429,42.957-143.965,102.724l-83.397-68.276h-0.014C71.23,56.123,157.06,0,256,0
+	C318.115,0,375.068,22.126,419.404,58.936z"></path>
+
+</svg>
+  
+        Google 
+        
+      </button><button type="button" class="btn apple" id="btnGithubLogin">
+<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 .5a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.4-1.35-1.77-1.35-1.77-1.1-.76.08-.75.08-.75 1.22.09 1.86 1.26 1.86 1.26 1.08 1.85 2.84 1.31 3.53 1 .11-.78.42-1.31.76-1.61-2.67-.31-5.47-1.34-5.47-5.97 0-1.32.47-2.4 1.24-3.25-.13-.31-.54-1.56.12-3.26 0 0 1.01-.32 3.3 1.24a11.5 11.5 0 0 1 6 0c2.28-1.56 3.29-1.24 3.29-1.24.66 1.7.25 2.95.12 3.26.77.85 1.24 1.93 1.24 3.25 0 4.64-2.8 5.66-5.48 5.97.43.37.81 1.1.81 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .5z"/></svg>
+
+        GitHub 
+
+</button></div>
+
+    <!-- Phone Login Button -->
+    <div class="phone-login-section">
+      <button type="button" class="btn phone-login-btn" id="btnPhoneLogin">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+        </svg>
+        Войти по номеру телефона
+      </button>
+    </div>
+</form>
+
+<!-- Phone Login Form -->
+<form id="phoneLoginForm" class="form hidden">
+  <div class="flex-column">
+    <label>Телефон</label>
+  </div>
+  <div class="inputForm">
+    <svg height="20" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        <div class="phone-input-container">
+          <div class="phone-country-selector" id="phoneLoginCountrySelector">
+            <span class="phone-country-flag">🇬🇧</span>
+            <span class="phone-country-code">+44</span>
+            <div class="phone-dropdown-arrow"></div>
+          </div>
+          <div class="suggest-menu hidden" id="phoneLoginCountryDropdown">
+            <div class="phone-country-search">
+              <input type="text" placeholder="Search" class="phone-search-input">
+            </div>
+            <div class="phone-country-item" data-code="+44" data-flag="🇬🇧" data-name="United Kingdom" data-digits="10">
+              <span class="phone-country-flag">🇬🇧</span>
+              <span class="phone-country-name">United Kingdom</span>
+              <span class="phone-country-code">+44</span>
+            </div>
+            <div class="phone-country-item" data-code="+1" data-flag="🇺🇸" data-name="United States" data-digits="10">
+              <span class="phone-country-flag">🇺🇸</span>
+              <span class="phone-country-name">United States</span>
+              <span class="phone-country-code">+1</span>
+            </div>
+            <div class="phone-country-item" data-code="+49" data-flag="🇩🇪" data-name="Germany" data-digits="11">
+              <span class="phone-country-flag">🇩🇪</span>
+              <span class="phone-country-name">Germany</span>
+              <span class="phone-country-code">+49</span>
+            </div>
+            <div class="phone-country-item" data-code="+7" data-flag="🇷🇺" data-name="Russia" data-digits="10">
+              <span class="phone-country-flag">🇷🇺</span>
+              <span class="phone-country-name">Russia</span>
+              <span class="phone-country-code">+7</span>
+            </div>
+          </div>
+          <input id="phoneLoginInput" type="tel" class="input phone-input" placeholder="Введите номер (макс. 10 цифр)" maxlength="10" required>
+        </div>
+  </div>
+  
+  <div class="flex-column">
+    <label>Пароль</label>
+  </div>
+  <div class="inputForm">
+    <svg height="20" viewBox="-64 0 512 512" width="20" xmlns="http://www.w3.org/2000/svg"><path d="m336 512h-288c-26.453125 0-48-21.523438-48-48v-224c0-26.476562 21.546875-48 48-48h288c26.453125 0 48 21.523438 48 48v224c0 26.476562-21.546875 48-48 48zm-288-288c-8.8125 0-16 7.167969-16 16v224c0 8.832031 7.1875 16 16 16h288c8.8125 0 16-7.167969 16-16v-224c0-8.832031-7.1875-16-16-16zm0 0"></path><path d="m304 224c-8.832031 0-16-7.167969-16-16v-80c0-52.929688-43.070312-96-96-96s-96 43.070312-96 96v80c0 8.832031-7.167969 16-16 16s-16-7.167969-16-16v-80c0-70.59375 57.40625-128 128-128s128 57.40625 128 128v80c0 8.832031-7.167969 16-16 16zm0 0"></path></svg>
+    <input id="phoneLoginPassword" type="password" class="input" placeholder="Введите пароль">
+    <svg class="toggle-visibility" viewBox="0 0 576 512" height="1em" xmlns="http://www.w3.org/2000/svg" aria-label="Show password"><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM144 256a144 144 0 1 1 288 0 144 144 0 1 1 -288 0zm144-64c0 35.3-28.7 64-64 64c-7.1 0-13.9-1.2-20.3-3.3c-5.5-1.8-11.9 1.6-11.7 7.4c.3 6.9 1.3 13.8 3.2 20.7c13.7 51.2 66.4 81.6 117.6 67.9s81.6-66.4 67.9-117.6c-11.1-41.5-47.8-69.4-88.6-71.1c-5.8-.2-9.2 6.1-7.4 11.7c2.1 6.4 3.3 13.2 3.3 20.3z"></path></svg>
+  </div>
+
+  <button type="button" class="button-submit" id="btnPhoneLoginSubmit">Войти</button>
+  <p class="p">Нет аккаунта? <span class="span" id="linkPhoneToRegister">Зарегистрироваться</span></p>
+  <p class="p">Есть email? <span class="span" id="linkPhoneToEmail">Войти по email</span></p>
+</form>
+
+<!-- Registration form (same design) -->
+<form id="registerForm" class="form hidden">
+    <!-- Registration Method Selector -->
+    <div class="reg-method-selector">
+      <div class="reg-method-tab active" data-method="email">
+        <div class="reg-method-icon">📧</div>
+        Email
+      </div>
+      <div class="reg-method-tab" data-method="phone">
+        <div class="reg-method-icon">📱</div>
+        Телефон
+      </div>
+    </div>
+
+    <!-- Email Section -->
+    <div class="form-field visible" id="register-email-section">
+    <div class="flex-column">
+      <label>Email </label></div>
+      <div class="inputForm email-suggest">
+        <svg height="20" viewBox="0 0 32 32" width="20" xmlns="http://www.w3.org/2000/svg"><g id="Layer_3_register" data-name="Layer 3"><path d="m30.853 13.87a15 15 0 0 0 -29.729 4.082 15.1 15.1 0 0 0 12.876 12.918 15.6 15.6 0 0 0 2.016.13 14.85 14.85 0 0 0 7.715-2.145 1 1 0 1 0 -1.031-1.711 13.007 13.007 0 1 1 5.458-6.529 2.149 2.149 0 0 1 -4.158-.759v-10.856a1 1 0 0 0 -2 0v1.726a8 8 0 1 0 .2 10.325 4.135 4.135 0 0 0 7.83.274 15.2 15.2 0 0 0 .823-7.455zm-14.853 8.13a6 6 0 1 1 6-6 6.006 6.006 0 0 1 -6 6z"></path></g></svg>
+        <input id="registerEmail" type="text" class="input" placeholder="Enter your Email" required>
+        <div class="suggest-menu hidden" id="registerEmailSuggest"></div>
+      </div>
+      </div>
+    
+    <!-- Phone Section -->
+    <div class="form-field hidden" id="register-phone-section">
+    <div class="flex-column">
+      <label>Phone </label></div>
+      <div class="inputForm phone-box">
+        <svg height="20" viewBox="0 0 512 512" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M391.1 330.9c-12.5-12.5-32.8-12.5-45.3 0l-25.4 25.4c-43.5-23.2-79-58.7-102.2-102.2l25.4-25.4c12.5-12.5 12.5-32.8 0-45.3l-64-64c-12.5-12.5-32.8-12.5-45.3 0l-32 32c-9.2 9.2-13.1 22.4-10.3 35.2c28.1 126.6 126.6 225.1 253.2 253.2c12.8 2.8 26-1.1 35.2-10.3l32-32c12.5-12.5 12.5-32.8 0-45.3l-64-64z"/></svg>
+        <div class="phone-input-container">
+          <input id="registerPhone" type="tel" class="input phone-input" placeholder="Введите номер (макс. 10 цифр)" maxlength="10">
+        </div>
+      </div>
+      </div>
+
+    <div class="flex-column">
+      <label>Password </label></div>
+      <div class="inputForm">
+        <svg height="20" viewBox="-64 0 512 512" width="20" xmlns="http://www.w3.org/2000/svg"><path d="m336 512h-288c-26.453125 0-48-21.523438-48-48v-224c0-26.476562 21.546875-48 48-48h288c26.453125 0 48 21.523438 48 48v224c0 26.476562-21.546875 48-48 48zm-288-288c-8.8125 0-16 7.167969-16 16v224c0 8.832031 7.1875 16 16 16h288c8.8125 0 16-7.167969 16-16v-224c0-8.832031-7.1875-16-16-16zm0 0"></path><path d="m304 224c-8.832031 0-16-7.167969-16-16v-80c0-52.929688-43.070312-96-96-96s-96 43.070312-96 96v80c0 8.832031-7.167969 16-16 16s-16-7.167969-16-16v-80c0-70.59375 57.40625-128 128-128s128 57.40625 128 128v80c0 8.832031-7.167969 16-16 16zm0 0"></path></svg>        
+        <input id="registerPassword" type="password" class="input" placeholder="Create a Password">
+        <svg class="toggle-visibility" viewBox="0 0 576 512" height="1em" xmlns="http://www.w3.org/2000/svg" aria-label="Show password"><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM144 256a144 144 0 1 1 288 0 144 144 0 1 1 -288 0zm144-64c0 35.3-28.7 64-64 64c-7.1 0-13.9-1.2-20.3-3.3c-5.5-1.8-11.9 1.6-11.7 7.4c.3 6.9 1.3 13.8 3.2 20.7c13.7 51.2 66.4 81.6 117.6 67.9s81.6-66.4 67.9-117.6c-11.1-41.5-47.8-69.4-88.6-71.1c-5.8-.2-9.2 6.1-7.4 11.7c2.1 6.4 3.3 13.2 3.3 20.3z"></path></svg>
+      </div>
+
+    <div class="flex-column">
+      <label>Confirm Password </label></div>
+      <div class="inputForm">
+        <svg height="20" viewBox="-64 0 512 512" width="20" xmlns="http://www.w3.org/2000/svg"><path d="m336 512h-288c-26.453125 0-48-21.523438-48-48v-224c0-26.476562 21.546875-48 48-48h288c26.453125 0 48 21.523438 48 48v224c0 26.476562-21.546875 48-48 48zm-288-288c-8.8125 0-16 7.167969-16 16v224c0 8.832031 7.1875 16 16 16h288c8.8125 0 16-7.167969 16-16v-224c0-8.832031-7.1875-16-16-16zm0 0"></path><path d="m304 224c-8.832031 0-16-7.167969-16-16v-80c0-52.929688-43.070312-96-96-96s-96 43.070312-96 96v80c0 8.832031-7.167969 16-16 16s-16-7.167969-16-16v-80c0-70.59375 57.40625-128 128-128s128 57.40625 128 128v80c0 8.832031-7.167969 16-16 16zm0 0"></path></svg>
+        <input id="registerPasswordConfirm" type="password" class="input" placeholder="Confirm Password">
+        <svg class="toggle-visibility" viewBox="0 0 576 512" height="1em" xmlns="http://www.w3.org/2000/svg" aria-label="Show password"><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM144 256a144 144 0 1 1 288 0 144 144 0 1 1 -288 0zm144-64c0 35.3-28.7 64-64 64c-7.1 0-13.9-1.2-20.3-3.3c-5.5-1.8-11.9 1.6-11.7 7.4c.3 6.9 1.3 13.8 3.2 20.7c13.7 51.2 66.4 81.6 117.6 67.9s81.6-66.4 67.9-117.6c-11.1-41.5-47.8-69.4-88.6-71.1c-5.8-.2-9.2 6.1-7.4 11.7c2.1 6.4 3.3 13.2 3.3 20.3z"></path></svg>
+</div>
+
+    <button type="button" class="button-submit" id="btnRegister">Зарегистрироваться</button>
+    <p class="p">Уже есть аккаунт? <span class="span" id="linkToLogin">Войти</span></p>
+</form>
+
+<!-- Modal OTP Verification -->
+<div id="otpModal" class="modal-overlay">
+  <div class="modal-otp">
+    <button class="modal-close" id="btnModalClose">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+    
+    <h2>Введите код</h2>
+    <p>Мы отправили код подтверждения на <span class="email-highlight" id="modalVerifyEmailView"></span></p>
+    
+    <div class="otp-container">
+      <input type="text" inputmode="numeric" maxlength="1" class="otp-input" />
+      <input type="text" inputmode="numeric" maxlength="1" class="otp-input" />
+      <input type="text" inputmode="numeric" maxlength="1" class="otp-input" />
+      <input type="text" inputmode="numeric" maxlength="1" class="otp-input" />
+      <input type="text" inputmode="numeric" maxlength="1" class="otp-input" />
+      <input type="text" inputmode="numeric" maxlength="1" class="otp-input" />
+    </div>
+    
+    <button type="button" class="verify-btn" id="btnModalOtpConfirm">Подтвердить</button>
+    
+    <a href="#" class="resend-link" id="btnModalOtpResend">Отправить код ещё раз</a>
+  </div>
+</div>
+
+<!-- Keep old form as backup - always hidden -->
+<form id="verifyForm" class="form verify-form hidden" style="display: none !important;">
+  <h2>Подтверждение</h2>
+  <p>Мы отправили 6‑значный код на <span class="email-highlight" id="verifyEmailView"></span>. Введите код ниже.</p>
+  
+  <div class="otp-container">
+    <input type="text" inputmode="numeric" maxlength="1" class="otp-input" />
+    <input type="text" inputmode="numeric" maxlength="1" class="otp-input" />
+    <input type="text" inputmode="numeric" maxlength="1" class="otp-input" />
+    <input type="text" inputmode="numeric" maxlength="1" class="otp-input" />
+    <input type="text" inputmode="numeric" maxlength="1" class="otp-input" />
+    <input type="text" inputmode="numeric" maxlength="1" class="otp-input" />
+  </div>
+  
+  <div class="verify-buttons">
+    <button type="button" class="verify-btn secondary" id="btnOtpBack">Назад</button>
+    <button type="button" class="verify-btn primary" id="btnOtpConfirm">Подтвердить</button>
+  </div>
+  
+  <a href="#" class="resend-link" id="btnOtpResend">Отправить код ещё раз</a>
+</form>
+
+<!-- Форма сброса пароля (тот же дизайн) -->
+<form id="resetForm" class="form hidden">
+    <div class="toggle-group">
+      <button type="button" class="toggle-btn active" id="toggleResetEmail">По Email</button>
+      <button type="button" class="toggle-btn" id="toggleResetPhone">По телефону</button>
+    </div>
+    <div id="resetEmailGroup">
+      <div class="flex-column">
+        <label>Сброс по Email</label></div>
+        <div class="inputForm email-suggest">
+        <svg height="20" viewBox="0 0 32 32" width="20" xmlns="http://www.w3.org/2000/svg"><g id="Layer_3_reset" data-name="Layer 3"><path d="m30.853 13.87a15 15 0 0 0 -29.729 4.082 15.1 15.1 0 0 0 12.876 12.918 15.6 15.6 0 0 0 2.016.13 14.85 14.85 0 0 0 7.715-2.145 1 1 0 1 0 -1.031-1.711 13.007 13.007 0 1 1 5.458-6.529 2.149 2.149 0 0 1 -4.158-.759v-10.856a1 1 0 0 0 -2 0v1.726a8 8 0 1 0 .2 10.325 4.135 4.135 0 0 0 7.83.274 15.2 15.2 0 0 0 .823-7.455zm-14.853 8.13a6 6 0 1 1 6-6 6.006 6.006 0 0 1 -6 6z"></path></g></svg>
+        <input id="resetEmail" type="text" class="input" placeholder="Введите Email">
+        <div class="suggest-menu hidden" id="resetEmailSuggest"></div>
+        </div>
+    </div>
+
+    <div id="resetPhoneGroup" class="hidden">
+      <div class="flex-column">
+        <label>Или по телефону</label></div>
+        <div class="inputForm phone-box" id="resetPhoneBox">
+        <svg height="20" viewBox="0 0 512 512" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M391.1 330.9c-12.5-12.5-32.8-12.5-45.3 0l-25.4 25.4c-43.5-23.2-79-58.7-102.2-102.2l25.4-25.4c12.5-12.5 12.5-32.8 0-45.3l-64-64c-12.5-12.5-32.8-12.5-45.3 0l-32 32c-9.2 9.2-13.1 22.4-10.3 35.2c28.1 126.6 126.6 225.1 253.2 253.2c12.8 2.8 26-1.1 35.2-10.3l32-32c12.5-12.5 12.5-32.8 0-45.3l-64-64z"/></svg>
+        <input id="resetPhone" type="tel" class="input" placeholder="Введите телефон" inputmode="numeric" maxlength="15">
+        </div>
+            
+    </div>
+
+    <button type="button" class="button-submit" id="btnReset">Сбросить пароль</button>
+    <p class="p"><span class="span" id="linkBackLogin">Назад ко входу</span></p>
+</form>
+
+<!-- native datalist removed in favor of custom styled suggestions -->
+
+<script>
+  (function() {
+    var loginForm = document.getElementById('loginForm');
+    var registerForm = document.getElementById('registerForm');
+    var resetForm = document.getElementById('resetForm');
+    var verifyForm = document.getElementById('verifyForm');
+    var linkToRegister = document.getElementById('linkToRegister');
+    var linkToLogin = document.getElementById('linkToLogin');
+    var btnLogin = document.getElementById('btnLogin');
+    var btnRegister = document.getElementById('btnRegister');
+    
+    // Phone login elements
+    var btnPhoneLogin = document.getElementById('btnPhoneLogin');
+    var phoneLoginForm = document.getElementById('phoneLoginForm');
+    var linkPhoneToRegister = document.getElementById('linkPhoneToRegister');
+    var linkPhoneToEmail = document.getElementById('linkPhoneToEmail');
+    var btnPhoneLoginSubmit = document.getElementById('btnPhoneLoginSubmit');
+    var linkForgot = document.getElementById('linkForgot');
+    var linkBackLogin = document.getElementById('linkBackLogin');
+    var btnReset = document.getElementById('btnReset');
+    var toggleResetEmail = document.getElementById('toggleResetEmail');
+    var toggleResetPhone = document.getElementById('toggleResetPhone');
+    var resetEmailGroup = document.getElementById('resetEmailGroup');
+    var resetPhoneGroup = document.getElementById('resetPhoneGroup');
+    if (linkToRegister) {
+      linkToRegister.addEventListener('click', function() {
+        loginForm.classList.add('hidden');
+        if (phoneLoginForm) phoneLoginForm.classList.add('hidden');
+        registerForm.classList.remove('hidden');
+      });
+    }
+    if (linkToLogin) {
+      linkToLogin.addEventListener('click', function() {
+        registerForm.classList.add('hidden');
+        if (phoneLoginForm) phoneLoginForm.classList.add('hidden');
+        loginForm.classList.remove('hidden');
+      });
+    }
+    function showVerify(email){
+      // Show modal instead of form
+      showModalOTP(email);
+      
+      // Hide all other forms but keep old form hidden
+      if (!verifyForm) return;
+      var v = document.getElementById('verifyEmailView'); if (v) v.textContent = email || '';
+      loginForm.classList.add('hidden');
+      registerForm.classList.add('hidden');
+      resetForm.classList.add('hidden');
+      if (phoneLoginForm) phoneLoginForm.classList.add('hidden');
+      // Keep verifyForm hidden - only show modal
+      verifyForm.classList.add('hidden');
+    }
+    
+    function showModalOTP(email) {
+      const modal = document.getElementById('otpModal');
+      const emailSpan = document.getElementById('modalVerifyEmailView');
+      
+      emailSpan.textContent = email;
+      
+      // Clear all OTP inputs
+      modal.querySelectorAll('.otp-input').forEach(function(input) {
+        input.value = '';
+      });
+      
+      // Show modal
+      modal.classList.add('active');
+      
+      // Wire up OTP inputs
+      wireModalOTPInputs();
+      
+      // Focus first input
+      const firstInput = modal.querySelector('.otp-input');
+      if (firstInput) {
+        setTimeout(() => firstInput.focus(), 100);
+      }
+    }
+    
+    function hideModalOTP() {
+      const modal = document.getElementById('otpModal');
+      modal.classList.remove('active');
+    }
+    
+    function wireModalOTPInputs() {
+      const modal = document.getElementById('otpModal');
+      const inputs = Array.prototype.slice.call(modal.querySelectorAll('.otp-input'));
+      
+      inputs.forEach(function(inp, idx) {
+        inp.addEventListener('input', function() {
+          if (inp.value && idx < inputs.length - 1) {
+            inputs[idx + 1].focus();
+          }
+          
+          // Check if all inputs are filled
+          checkModalOTPComplete();
+        });
+        
+        inp.addEventListener('keydown', function(e) {
+          if (e.key === 'Backspace' && !inp.value && idx > 0) {
+            inputs[idx - 1].focus();
+          }
+        });
+        
+        inp.addEventListener('paste', function(e) {
+          e.preventDefault();
+          const pasteData = e.clipboardData.getData('text');
+          const digits = pasteData.replace(/\D/g, '').slice(0, 6);
+          
+          digits.split('').forEach((digit, index) => {
+            if (inputs[index]) {
+              inputs[index].value = digit;
+            }
+          });
+          
+          // Focus last filled input or next empty
+          const lastFilledIndex = Math.min(digits.length, inputs.length - 1);
+          inputs[lastFilledIndex].focus();
+          
+          checkModalOTPComplete();
+        });
+      });
+    }
+    
+    function checkModalOTPComplete() {
+      const modal = document.getElementById('otpModal');
+      const inputs = modal.querySelectorAll('.otp-input');
+      const confirmBtn = document.getElementById('btnModalOtpConfirm');
+      
+      let allFilled = true;
+      inputs.forEach(function(input) {
+        if (!input.value.trim()) {
+          allFilled = false;
+        }
+      });
+      
+      confirmBtn.disabled = !allFilled;
+    }
+    
+    function getModalOTPCode() {
+      const modal = document.getElementById('otpModal');
+      let code = '';
+      modal.querySelectorAll('.otp-input').forEach(function(input) {
+        code += (input.value || '').trim();
+      });
+      return code;
+    }
+    
+    function showLogin(){
+      if (verifyForm) verifyForm.classList.add('hidden');
+      registerForm.classList.add('hidden');
+      resetForm.classList.add('hidden');
+      if (phoneLoginForm) phoneLoginForm.classList.add('hidden');
+      loginForm.classList.remove('hidden');
+    }
+    if (btnRegister) {
+      btnRegister.addEventListener('click', function() {
+        // Validate registration (inline errors)
+        var email = document.getElementById('registerEmail');
+        var pass = document.getElementById('registerPassword');
+        var pass2 = document.getElementById('registerPasswordConfirm');
+        var phone = document.getElementById('registerPhone');
+
+        var hasError = false;
+        function markInvalid(el, msg) {
+          hasError = true;
+          if (el) el.setCustomValidity(msg);
+          // show inline under field
+          var wrapper = el && el.closest('.inputForm');
+          if (wrapper) {
+            wrapper.classList.add('error');
+            var msgEl = wrapper.nextElementSibling;
+            if (!msgEl || !msgEl.classList.contains('field-error')) {
+              msgEl = document.createElement('div');
+              msgEl.className = 'field-error';
+              wrapper.insertAdjacentElement('afterend', msgEl);
+            }
+            msgEl.textContent = msg || '';
+          }
+        }
+        // reset validity
+        [email, pass, pass2, phone].forEach(function(el){
+          if (!el) return;
+          el.setCustomValidity('');
+          var wrapper = el.closest('.inputForm');
+          if (wrapper) wrapper.classList.remove('error');
+          var msgEl = wrapper && wrapper.nextElementSibling;
+          if (msgEl && msgEl.classList.contains('field-error')) msgEl.remove();
+        });
+
+        // simple email check
+        var emailVal = (email && email.value.trim()) || '';
+        if (!emailVal || emailVal.indexOf('@') === -1 || emailVal.endsWith('@')) {
+          markInvalid(email, 'Введите корректный email');
+        }
+
+        // password checks
+        var p1 = (pass && pass.value) || '';
+        var p2 = (pass2 && pass2.value) || '';
+        if (p1.length < 6) {
+          markInvalid(pass, 'Пароль должен быть не менее 6 символов');
+        }
+        if (p1 !== p2) {
+          markInvalid(pass2, 'Пароли не совпадают');
+        }
+
+        // phone required
+        var phoneVal = (phone && phone.value) || '';
+        if (!phoneVal) {
+          markInvalid(phone, 'Введите телефон');
+        }
+
+        if (hasError) return;
+        // After successful validation — send OTP and open verify tab
+        var activeTab = document.querySelector('.reg-method-tab.active');
+        var method = activeTab ? activeTab.dataset.method : 'email';
+        
+        var destination = '';
+        var channel = 'email';
+        var message = '';
+        
+        if (method === 'phone') {
+          destination = phoneVal;
+          channel = 'sms';
+          message = 'Код отправлен на телефон';
+        } else {
+          destination = emailVal;
+          channel = 'email';
+          message = 'Код отправлен на почту';
+        }
+        
+        if (!destination) { 
+          showToast(method === 'phone' ? 'Введите телефон' : 'Введите email', 'info'); 
+          return; 
+        }
+        
+        sendOtp(destination, channel).then(function(){
+          showVerify(destination);
+          history.replaceState(null,'','?mode=verify&email='+encodeURIComponent(destination));
+          showToast(message,'success');
+        }).catch(function(){ showToast('Не удалось отправить код','error'); });
+      });
+    }
+    if (btnLogin) {
+      btnLogin.addEventListener('click', function() {
+        var emailEl = document.getElementById('loginEmail');
+        var passEl = document.getElementById('loginPassword');
+        var emailVal = (emailEl && emailEl.value.trim()) || '';
+        var passVal = (passEl && passEl.value) || '';
+        var hasError = false;
+
+        // strict email check: local@domain.tld (tld >=2)
+        var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i;
+        if (!emailVal || !emailRegex.test(emailVal)) {
+          hasError = true;
+          if (emailEl) {
+            emailEl.setCustomValidity('Введите корректный email, например: name@gmail.com');
+            emailEl.reportValidity();
+            setTimeout(function(){ emailEl.setCustomValidity(''); }, 1500);
+          }
+        }
+        if (!passVal) {
+          hasError = true;
+          if (passEl) passEl.reportValidity && passEl.reportValidity();
+        }
+        if (hasError) return;
+
+        showToast('Вы вошли успешно', 'success');
+        try { localStorage.setItem('authed','1'); } catch(e) {}
+        setTimeout(function(){ window.location.href = 'chat.html?start=chat'; }, 500);
+      });
+    }
+    // OTP verify tab
+    // Загружаем конфигурацию
+    var API_BASE = (typeof CONFIG !== 'undefined' && CONFIG.API.NODE_SERVER) 
+      ? CONFIG.API.NODE_SERVER 
+      : ((location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+          ? 'http://localhost:3001'
+          : 'https://neochattest.onrender.com');
+    var linkStartOtp = document.getElementById('linkStartOtp');
+    var btnOtpBack = document.getElementById('btnOtpBack');
+    var btnOtpConfirm = document.getElementById('btnOtpConfirm');
+    var btnOtpResend = document.getElementById('btnOtpResend');
+    var loginEmailInput = document.getElementById('loginEmail');
+    function collectCode(){ var s=''; document.querySelectorAll('.otp-input').forEach(function(i){ s += (i.value||'').trim(); }); return s; }
+    function clearCode(){ document.querySelectorAll('.otp-input').forEach(function(i){ i.value=''; }); }
+    function wireCodeInputs(){ var inputs = Array.prototype.slice.call(document.querySelectorAll('.otp-input')); inputs.forEach(function(inp, idx){ inp.addEventListener('input', function(){ if (inp.value && idx<inputs.length-1) inputs[idx+1].focus(); }); inp.addEventListener('keydown', function(e){ if (e.key==='Backspace' && !inp.value && idx>0) inputs[idx-1].focus(); }); }); }
+
+
+    // Country codes data with digit limits
+    const countries = [
+      { code: '+44', flag: '🇬🇧', name: 'United Kingdom', maxDigits: 10 },
+      { code: '+1', flag: '🇺🇸', name: 'United States', maxDigits: 10 },
+      { code: '+49', flag: '🇩🇪', name: 'Germany', maxDigits: 11 },
+      { code: '+7', flag: '🇷🇺', name: 'Russia', maxDigits: 10 },
+      { code: '+33', flag: '🇫🇷', name: 'France', maxDigits: 9 },
+      { code: '+39', flag: '🇮🇹', name: 'Italy', maxDigits: 10 },
+      { code: '+34', flag: '🇪🇸', name: 'Spain', maxDigits: 9 },
+      { code: '+86', flag: '🇨🇳', name: 'China', maxDigits: 11 },
+      { code: '+81', flag: '🇯🇵', name: 'Japan', maxDigits: 10 },
+      { code: '+82', flag: '🇰🇷', name: 'South Korea' }
+    ];
+
+    let selectedCountry = countries[0]; // Default to UK
+
+    // Phone validation function with digit limits
+    function validatePhoneInput(input, countryCode) {
+      const country = countries.find(c => c.code === countryCode);
+      if (!country) return true;
+      
+      // Remove all non-digits
+      const digits = input.value.replace(/\D/g, '');
+      
+      // Check if exceeds max digits
+      if (digits.length > country.maxDigits) {
+        input.value = digits.slice(0, country.maxDigits);
+        showToast(`Максимум ${country.maxDigits} цифр для ${country.name}`, 'warning');
+        return false;
+      }
+      
+      return true;
+    }
+
+    // Update phone input placeholder and maxlength based on country
+    function updatePhoneInputLimits(input, countryCode) {
+      const country = countries.find(c => c.code === countryCode);
+      if (!country) return;
+      
+      input.placeholder = `Введите номер (макс. ${country.maxDigits} цифр)`;
+      input.maxLength = country.maxDigits;
+    }
+
+    // Registration method selector
+    document.addEventListener('DOMContentLoaded', function() {
+      // Login method selector
+      const loginTabs = document.querySelectorAll('.reg-method-tab');
+      const emailSection = document.getElementById('email-section');
+      const phoneSection = document.getElementById('phone-section');
+      const phoneInput = document.getElementById('loginPhone');
+      
+      // Registration method selector
+      const registerTabs = document.querySelectorAll('#registerForm .reg-method-tab');
+      const registerEmailSection = document.getElementById('register-email-section');
+      const registerPhoneSection = document.getElementById('register-phone-section');
+      const registerPhoneInput = document.getElementById('registerPhone');
+      
+      // Add phone input class and validation
+      if (phoneInput) {
+        phoneInput.classList.add('phone-input');
+        phoneInput.addEventListener('input', function(e) {
+          validatePhoneInput(e.target, selectedCountry.code);
+        });
+      }
+
+      // Country selector functionality
+      const countrySelector = document.getElementById('phoneCountrySelector');
+      if (countrySelector) {
+        countrySelector.addEventListener('click', function() {
+          // Simple country selection for now
+          const currentIndex = countries.indexOf(selectedCountry);
+          const nextIndex = (currentIndex + 1) % countries.length;
+          selectedCountry = countries[nextIndex];
+          
+          // Update display
+          const flagImg = countrySelector.querySelector('.phone-country-flag');
+          const codeSpan = countrySelector.querySelector('.phone-country-code');
+          
+          flagImg.alt = selectedCountry.flag;
+          codeSpan.textContent = selectedCountry.code;
+          
+          // Update phone input limits when country changes
+          if (phoneInput) {
+            updatePhoneInputLimits(phoneInput, selectedCountry.code);
+          }
+          
+        });
+      }
+
+      // Registration phone input class and validation
+      if (registerPhoneInput) {
+        registerPhoneInput.classList.add('phone-input');
+        registerPhoneInput.addEventListener('input', function(e) {
+          validatePhoneInput(e.target, selectedCountry.code);
+        });
+      }
+
+      // Registration country selector
+      const registerCountrySelector = document.getElementById('registerPhoneCountrySelector');
+      if (registerCountrySelector) {
+        registerCountrySelector.addEventListener('click', function() {
+          const currentIndex = countries.indexOf(selectedCountry);
+          const nextIndex = (currentIndex + 1) % countries.length;
+          selectedCountry = countries[nextIndex];
+          
+          // Update display
+          const flagImg = registerCountrySelector.querySelector('.phone-country-flag');
+          const codeSpan = registerCountrySelector.querySelector('.phone-country-code');
+          
+          flagImg.alt = selectedCountry.flag;
+          codeSpan.textContent = selectedCountry.code;
+          
+          // Update phone input limits when country changes
+          if (registerPhoneInput) {
+            updatePhoneInputLimits(registerPhoneInput, selectedCountry.code);
+          }
+          
+        });
+      }
+      
+      // Login tabs
+      loginTabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+          // Remove active class from all tabs
+          tabs.forEach(t => t.classList.remove('active'));
+          // Add active class to clicked tab
+          this.classList.add('active');
+          
+          const method = this.dataset.method;
+          
+          if (method === 'email') {
+            emailSection.classList.remove('hidden');
+            emailSection.classList.add('visible');
+            phoneSection.classList.remove('visible');
+            phoneSection.classList.add('hidden');
+            document.getElementById('loginEmail').required = true;
+            document.getElementById('loginPhone').required = false;
+          } else if (method === 'phone') {
+            phoneSection.classList.remove('hidden');
+            phoneSection.classList.add('visible');
+            emailSection.classList.remove('visible');
+            emailSection.classList.add('hidden');
+            document.getElementById('loginPhone').required = true;
+            document.getElementById('loginEmail').required = false;
+          }
+        });
+      });
+
+      // Registration tabs
+      registerTabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+          // Remove active class from all registration tabs
+          registerTabs.forEach(t => t.classList.remove('active'));
+          // Add active class to clicked tab
+          this.classList.add('active');
+          
+          const method = this.getAttribute('data-method');
+          
+          if (method === 'email') {
+            registerEmailSection.classList.remove('hidden');
+            registerEmailSection.classList.add('visible');
+            registerPhoneSection.classList.add('hidden');
+            registerPhoneSection.classList.remove('visible');
+            
+            // Set required attributes
+            document.getElementById('registerEmail').required = true;
+            document.getElementById('registerPhone').required = false;
+          } else if (method === 'phone') {
+            registerPhoneSection.classList.remove('hidden');
+            registerPhoneSection.classList.add('visible');
+            registerEmailSection.classList.add('hidden');
+            registerEmailSection.classList.remove('visible');
+            
+            // Set required attributes
+            document.getElementById('registerPhone').required = true;
+            document.getElementById('registerEmail').required = false;
+          }
+        });
+      });
+    });
+
+    // Phone login functionality
+    if (btnPhoneLogin) {
+      btnPhoneLogin.addEventListener('click', function() {
+        loginForm.classList.add('hidden');
+        phoneLoginForm.classList.remove('hidden');
+      });
+    }
+
+    if (linkPhoneToEmail) {
+      linkPhoneToEmail.addEventListener('click', function() {
+        phoneLoginForm.classList.add('hidden');
+        loginForm.classList.remove('hidden');
+      });
+    }
+
+    if (linkPhoneToRegister) {
+      linkPhoneToRegister.addEventListener('click', function() {
+        phoneLoginForm.classList.add('hidden');
+        registerForm.classList.remove('hidden');
+      });
+    }
+
+    // Phone login form submission
+    if (btnPhoneLoginSubmit) {
+      btnPhoneLoginSubmit.addEventListener('click', function() {
+        var phone = document.getElementById('phoneLoginInput').value.trim();
+        var password = document.getElementById('phoneLoginPassword').value.trim();
+        
+        if (!phone || !password) {
+          showToast('Заполните все поля', 'error');
+          return;
+        }
+        
+        // Here you would implement phone login logic
+        showToast('Вход по телефону пока не реализован', 'info');
+      });
+    }
+
+    // Phone login input class and validation
+    var phoneLoginInput = document.getElementById('phoneLoginInput');
+    if (phoneLoginInput) {
+      phoneLoginInput.classList.add('phone-input');
+      phoneLoginInput.addEventListener('input', function(e) {
+        validatePhoneInput(e.target, selectedCountry.code);
+      });
+    }
+
+    // Country selector for phone login
+    var phoneLoginCountrySelector = document.getElementById('phoneLoginCountrySelector');
+    var phoneLoginCountryDropdown = document.getElementById('phoneLoginCountryDropdown');
+    if (phoneLoginCountrySelector && phoneLoginCountryDropdown) {
+      phoneLoginCountrySelector.addEventListener('click', function(e) {
+        e.stopPropagation();
+        phoneLoginCountryDropdown.classList.toggle('hidden');
+        phoneLoginCountrySelector.classList.toggle('open');
+      });
+
+      // Handle country selection
+      const phoneLoginCountryItems = phoneLoginCountryDropdown.querySelectorAll('.phone-country-item');
+      phoneLoginCountryItems.forEach(item => {
+        item.addEventListener('click', function() {
+          const code = this.dataset.code;
+          const flag = this.dataset.flag;
+          const name = this.dataset.name;
+          const digits = this.dataset.digits;
+          
+          // Update selected country
+          selectedCountry = { code, flag, name, maxDigits: parseInt(digits) };
+          
+          // Update display
+          const flagSpan = phoneLoginCountrySelector.querySelector('.phone-country-flag');
+          const codeSpan = phoneLoginCountrySelector.querySelector('.phone-country-code');
+          
+          flagSpan.textContent = flag;
+          codeSpan.textContent = code;
+          
+          // Update phone input limits
+          if (phoneLoginInput) {
+            updatePhoneInputLimits(phoneLoginInput, code);
+          }
+          
+          // Close dropdown
+          phoneLoginCountryDropdown.classList.add('hidden');
+          phoneLoginCountrySelector.classList.remove('open');
+        });
+      });
+
+      // Handle search
+      const phoneLoginSearchInput = phoneLoginCountryDropdown.querySelector('.phone-search-input');
+      if (phoneLoginSearchInput) {
+        phoneLoginSearchInput.addEventListener('input', function() {
+          const searchTerm = this.value.toLowerCase();
+          phoneLoginCountryItems.forEach(item => {
+            const name = item.dataset.name.toLowerCase();
+            if (name.includes(searchTerm)) {
+              item.style.display = 'flex';
+            } else {
+              item.style.display = 'none';
+            }
+          });
+        });
+      }
+
+      // Close dropdown when clicking outside
+      document.addEventListener('click', function(e) {
+        if (!phoneLoginCountrySelector.contains(e.target) && !phoneLoginCountryDropdown.contains(e.target)) {
+          phoneLoginCountryDropdown.classList.add('hidden');
+          phoneLoginCountrySelector.classList.remove('open');
+        }
+      });
+    }
+
+    wireCodeInputs();
+    function sendOtp(destination, channel = 'email'){ return fetch(API_BASE + '/auth/otp/start', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ channel: channel, destination: destination }) }).then(function(r){ return r.json(); }); }
+    if (linkStartOtp) { linkStartOtp.addEventListener('click', function(){ var email = (loginEmailInput && loginEmailInput.value.trim()) || ''; if (!email) { showToast('Введите email','info'); return; } sendOtp(email).then(function(){ showVerify(email); history.replaceState(null,'','?mode=verify&email='+encodeURIComponent(email)); showToast('Код отправлен','success'); }).catch(function(){ showToast('Не удалось отправить код','error'); }); }); }
+    if (btnOtpBack) btnOtpBack.addEventListener('click', function(){ clearCode(); showLogin(); history.replaceState(null,'','?mode=login'); });
+    if (btnOtpResend) btnOtpResend.addEventListener('click', function(){ var email = (document.getElementById('verifyEmailView').textContent)||''; if (!email) return; sendOtp(email).then(function(){ showToast('Код отправлен повторно','success'); }); });
+
+    // Modal OTP event handlers
+    const modalCloseBtn = document.getElementById('btnModalClose');
+    const modalConfirmBtn = document.getElementById('btnModalOtpConfirm');
+    const modalResendBtn = document.getElementById('btnModalOtpResend');
+    
+    if (modalCloseBtn) {
+      modalCloseBtn.addEventListener('click', function() {
+        hideModalOTP();
+        showLogin();
+      });
+    }
+    
+    // Close modal when clicking outside
+    const modalOverlay = document.getElementById('otpModal');
+    if (modalOverlay) {
+      modalOverlay.addEventListener('click', function(e) {
+        if (e.target === modalOverlay) {
+          hideModalOTP();
+          showLogin();
+        }
+      });
+    }
+    
+    if (modalConfirmBtn) {
+      modalConfirmBtn.addEventListener('click', function() {
+        const code = getModalOTPCode();
+        if (code.length !== 6) {
+          showToast('Введите полный код', 'error');
+          return;
+        }
+        
+        // Disable button during verification
+        modalConfirmBtn.disabled = true;
+        modalConfirmBtn.textContent = 'Проверяем...';
+        
+        // Verify OTP (same logic as old form)
+        const email = document.getElementById('modalVerifyEmailView').textContent;
+        fetch(API_BASE + '/auth/otp/verify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ destination: email, code: code })
+        })
+        .then(response => response.json())
+        .then(function(result) {
+          if (result.ok || result.success) {
+            showToast('Код подтверждён!', 'success');
+            try {
+              if (result.sessionToken) {
+                localStorage.setItem('sessionToken', result.sessionToken);
+              }
+              localStorage.setItem('authed', '1');
+              localStorage.setItem('provider', 'OTP');
+            } catch(e) {}
+            hideModalOTP();
+            // Redirect to chat or main page
+            setTimeout(function() {
+              window.location.href = 'chat.html?start=chat';
+            }, 1000);
+          } else {
+            showToast(result.error || 'Неверный код', 'error');
+            // Clear inputs
+            modalOverlay.querySelectorAll('.otp-input').forEach(function(input) {
+              input.value = '';
+            });
+            const firstInput = modalOverlay.querySelector('.otp-input');
+            if (firstInput) firstInput.focus();
+          }
+        })
+        .catch(function() {
+          showToast('Ошибка проверки кода', 'error');
+        })
+        .finally(function() {
+          modalConfirmBtn.disabled = false;
+          modalConfirmBtn.textContent = 'Подтвердить';
+        });
+      });
+    }
+    
+    if (modalResendBtn) {
+      modalResendBtn.addEventListener('click', function() {
+        const email = document.getElementById('modalVerifyEmailView').textContent;
+        if (!email) return;
+        
+        sendOtp(email).then(function() {
+          showToast('Код отправлен повторно', 'success');
+        }).catch(function() {
+          showToast('Не удалось отправить код', 'error');
+        });
+      });
+    }
+    if (btnOtpConfirm) btnOtpConfirm.addEventListener('click', function(){ var email = (document.getElementById('verifyEmailView').textContent)||''; var code = collectCode(); if (code.length !== 6) { showToast('Введите 6 цифр','info'); return; } fetch(API_BASE + '/auth/otp/verify', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ destination: email, code: code }) }).then(function(r){ return r.json(); }).then(function(data){ if (data && data.ok) { try { localStorage.setItem('sessionToken', data.sessionToken); localStorage.setItem('authed','1'); localStorage.setItem('provider','OTP'); } catch(e){} window.location.href='chat.html?start=chat'; } else { showToast('Неверный код','error'); } }).catch(function(){ showToast('Ошибка подтверждения','error'); }); });
+    if (linkForgot) {
+      linkForgot.addEventListener('click', function(){
+        loginForm.classList.add('hidden');
+        resetForm.classList.remove('hidden');
+      });
+    }
+    if (linkBackLogin) {
+      linkBackLogin.addEventListener('click', function(){
+        resetForm.classList.add('hidden');
+        loginForm.classList.remove('hidden');
+      });
+    }
+    if (btnReset) {
+      btnReset.addEventListener('click', function(){
+        showToast('Отправим код на e-mail или телефон после подключения бэкенда.', 'info');
+      });
+    }
+    if (toggleResetEmail && toggleResetPhone) {
+      toggleResetEmail.addEventListener('click', function(){
+        toggleResetEmail.classList.add('active');
+        toggleResetPhone.classList.remove('active');
+        resetEmailGroup.classList.remove('hidden');
+        resetPhoneGroup.classList.add('hidden');
+      });
+      toggleResetPhone.addEventListener('click', function(){
+        toggleResetPhone.classList.add('active');
+        toggleResetEmail.classList.remove('active');
+        resetEmailGroup.classList.add('hidden');
+        resetPhoneGroup.classList.remove('hidden');
+      });
+    }
+    function wireToggleFor(container) {
+      var input = container.querySelector('input');
+      var eye = container.querySelector('.toggle-visibility');
+      if (!input || !eye) return;
+      eye.addEventListener('click', function() {
+        var isPassword = input.getAttribute('type') === 'password';
+        input.setAttribute('type', isPassword ? 'text' : 'password');
+        eye.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+      });
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll('.inputForm'), function(box){
+      wireToggleFor(box);
+    });
+
+    // Email domain suggestions (custom dropdown styled like inputs)
+    var PROVIDERS = ['gmail.com','icloud.com','yahoo.com','outlook.com','mail.ru','yandex.ru','bk.ru','hotmail.com'];
+    function renderSuggest(menuEl, list, prefix) {
+      menuEl.innerHTML = list.map(function(p){
+        return '<div class="suggest-item" data-domain="'+p+'">'+ prefix + p +'</div>';
+      }).join('');
+    }
+    function attachEmailSuggest(inputId, menuId) {
+      var input = document.getElementById(inputId);
+      var menu = document.getElementById(menuId);
+      if (!input || !menu) return;
+      function open(list, prefix) {
+        renderSuggest(menu, list, prefix);
+        menu.classList.remove('hidden');
+      }
+      function close() { menu.classList.add('hidden'); }
+      input.addEventListener('input', function(){
+        var v = input.value;
+        var i = v.indexOf('@');
+        if (i === -1) { close(); return; }
+        var local = v.slice(0, i+1);
+        var typed = v.slice(i+1).toLowerCase();
+        var filtered = PROVIDERS.filter(function(p){ return p.indexOf(typed) === 0; });
+        open(filtered.length ? filtered : PROVIDERS, local);
+      });
+      menu.addEventListener('click', function(e){
+        var item = e.target.closest('.suggest-item');
+        if (!item) return;
+        var v = input.value;
+        var i = v.indexOf('@');
+        var local = i === -1 ? (v + '@') : v.slice(0, i+1);
+        input.value = local + item.getAttribute('data-domain');
+        close();
+        input.focus();
+      });
+      document.addEventListener('click', function(e){
+        if (!menu.parentElement.contains(e.target)) close();
+      });
+    }
+
+    attachEmailSuggest('loginEmail', 'loginEmailSuggest');
+    attachEmailSuggest('registerEmail', 'registerEmailSuggest');
+    attachEmailSuggest('resetEmail', 'resetEmailSuggest');
+
+    // Toast helper
+    function showToast(message, type) {
+      var container = document.getElementById('toastContainer');
+      if (!container) return;
+      var el = document.createElement('div');
+      el.className = 'toast ' + (type || 'info');
+      el.innerHTML = '<svg class="toast-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" stroke="#d0d5dd"/><path d="M12 7v6" stroke="#111827" stroke-width="1.5"/><circle cx="12" cy="16" r="1" fill="#111827"/></svg><div class="toast-message">'+message+'</div><button class="toast-close" aria-label="Close">×</button>';
+      container.appendChild(el);
+      var closer = el.querySelector('.toast-close');
+      if (closer) closer.addEventListener('click', function(){
+        el.style.animation = 'toast-out 180ms ease-in forwards';
+        setTimeout(function(){ el.remove(); }, 200);
+      });
+      setTimeout(function(){
+        el.style.animation = 'toast-out 180ms ease-in forwards';
+        setTimeout(function(){ el.remove(); }, 200);
+      }, 2500);
+    }
+    // Open specific form by URL param ?mode=login|register|reset
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var mode = params.get('mode');
+      if (mode === 'register') {
+        loginForm.classList.add('hidden');
+        registerForm.classList.remove('hidden');
+      } else if (mode === 'verify') {
+        var em = params.get('email') || '';
+        showVerify(em);
+      } else if (mode === 'reset') {
+        loginForm.classList.add('hidden');
+        resetForm.classList.remove('hidden');
+      } else {
+        // default login
+        registerForm.classList.add('hidden');
+        resetForm.classList.add('hidden');
+        loginForm.classList.remove('hidden');
+      }
+    } catch (e) {}
+  })();
+  </script>
+  <script>
+    (function(){
+      var googleBtn = document.getElementById('btnGoogleLogin');
+      if (googleBtn) {
+        googleBtn.addEventListener('click', function(){
+          try {
+            var clientId = document.querySelector('meta[name="google-signin-client_id"]').content;
+            if (window.google && google.accounts && google.accounts.oauth2) {
+              var tokenClient = google.accounts.oauth2.initTokenClient({
+                client_id: clientId,
+                scope: 'openid email profile',
+                callback: function(tokenResponse){
+                  if (tokenResponse && tokenResponse.access_token) {
+                    try { localStorage.setItem('authed','1'); } catch(e) {}
+                    window.location.href = 'chat.html?start=chat';
+                  }
+                }
+              });
+              tokenClient.requestAccessToken({ prompt: 'consent' });
+            } else {
+              alert('Google API не загрузилась. Попробуйте обновить страницу.');
+            }
+          } catch (e) {
+            alert('Ошибка Google Sign-In. Попробуйте ещё раз.');
+          }
+        });
+      }
+
+      var githubBtn = document.getElementById('btnGithubLogin');
+      if (githubBtn) {
+        githubBtn.addEventListener('click', function(){
+          var clientId = 'Ov23ligf6ggRqcWzCDuV';
+          var redirect = encodeURIComponent(window.location.origin + window.location.pathname.replace(/[^\/]+$/, '') + 'github-callback.html');
+          var state = encodeURIComponent('chat.html?start=chat');
+          var url = 'https://github.com/login/oauth/authorize' +
+            '?client_id=' + encodeURIComponent(clientId) +
+            '&redirect_uri=' + redirect +
+            '&scope=read:user%20user:email' +
+            '&state=' + state;
+          window.location.href = url;
+        });
+    }
+  })();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/intl-tel-input@19.5.7/build/js/intlTelInput.min.js"></script>
+<script>
+  (function(){
+    var phoneInput = document.getElementById('registerPhone');
+    var resetPhoneInput = document.getElementById('resetPhone');
+    function initIti(el){
+      return window.intlTelInput(el, {
+        initialCountry: 'auto',
+        geoIpLookup: function(callback) {
+          fetch('https://ipapi.co/json').then(function(res){return res.json();}).then(function(data){
+            callback((data && data.country_code) ? data.country_code : 'RU');
+          }).catch(function(){ callback('RU'); });
+        },
+        utilsScript: 'https://cdn.jsdelivr.net/npm/intl-tel-input@19.5.7/build/js/utils.js',
+        separateDialCode: true,
+        nationalMode: true,
+        formatOnDisplay: false,
+        autoPlaceholder: 'aggressive'
+      });
+    }
+    // per-country digit limits (national number length)
+    var PHONE_LENGTHS = {
+      ru: 10, ua: 9, kz: 10, by: 9, us: 10, ca: 10, mx: 10,
+      de: 11, fr: 9, gb: 10, it: 10, es: 9, pl: 9, tr: 10,
+      in: 10, cn: 11, jp: 10, kr: 10, br: 11
+    };
+    function setupPhoneInput(el, itiInstance) {
+      if (!el || !itiInstance) return;
+      el.dataset.prevDigits = (el.value || '').replace(/\D/g, '');
+      function applyLimit(raw) {
+        var ccData = itiInstance.getSelectedCountryData();
+        var cc = ccData && ccData.iso2;
+        var max = PHONE_LENGTHS[cc] || 15;
+        el.setAttribute('maxlength', String(max));
+        return raw.slice(0, max);
+      }
+      function formatDigits(digits, forceFormat) {
+        var ccData = itiInstance.getSelectedCountryData();
+        var dial = ccData && ccData.dialCode;
+        if (!digits) {
+          el.value = '';
+          itiInstance.setNumber('');
+          return;
+        }
+        // show plain digits while typing; format only on blur/countrychange
+        el.value = digits;
+      }
+      el.addEventListener('input', function() {
+        var raw = (el.value || '').replace(/\D/g, '');
+        raw = applyLimit(raw);
+        var prev = el.dataset.prevDigits || '';
+        var growing = raw.length >= prev.length; // typing/paste vs deletion
+        formatDigits(raw, growing);
+        el.dataset.prevDigits = raw;
+      });
+      el.addEventListener('countrychange', function(){
+        // reformat with new country and limit
+        var raw = (el.value || '').replace(/\D/g, '');
+        raw = applyLimit(raw);
+        if (window.intlTelInputUtils) {
+          var ccData = itiInstance.getSelectedCountryData();
+          var dial = ccData && ccData.dialCode;
+          if (raw && dial) itiInstance.setNumber('+' + dial + raw); else el.value = raw;
+        } else {
+          el.value = raw;
+        }
+        el.dataset.prevDigits = raw;
+      });
+      el.addEventListener('blur', function(){
+        var raw = (el.value || '').replace(/\D/g, '');
+        if (!raw) return;
+        if (window.intlTelInputUtils) {
+          var ccData = itiInstance.getSelectedCountryData();
+          var dial = ccData && ccData.dialCode;
+          if (dial) itiInstance.setNumber('+' + dial + raw);
+        }
+      });
+    }
+    if (phoneInput && window.intlTelInput) {
+      var iti = initIti(phoneInput);
+      setupPhoneInput(phoneInput, iti);
+      phoneInput.addEventListener('blur', function(){
+        if (phoneInput.value && !iti.isValidNumber()) { phoneInput.setCustomValidity('Invalid phone number'); }
+        else { phoneInput.setCustomValidity(''); }
+      });
+    }
+    if (resetPhoneInput && window.intlTelInput) {
+      var iti2 = initIti(resetPhoneInput);
+      setupPhoneInput(resetPhoneInput, iti2);
+      resetPhoneInput.addEventListener('blur', function(){
+        if (resetPhoneInput.value && !iti2.isValidNumber()) { resetPhoneInput.setCustomValidity('Invalid phone number'); }
+        else { resetPhoneInput.setCustomValidity(''); }
+      });
+    }
+  })();
+  </script>
+</body>
+</html>
